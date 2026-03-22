@@ -1,0 +1,122 @@
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px 20px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+  outline: none;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+  border-radius: 18px;
+}
+
+.card:hover,
+.card:focus {
+  transform: translateY(-4px) scale(1.01);
+  border-color: var(--border-hover);
+  background: var(--card-hover);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.card:hover::before,
+.card:focus::before { opacity: 1; }
+
+/* Icon */
+.icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 1;
+  transition: color 0.2s;
+}
+
+.desc {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+}
+
+.arrow {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all 0.25s;
+  z-index: 1;
+}
+
+.card:hover .arrow,
+.card:focus .arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ── Color Variants ── */
+.orange::before { background: radial-gradient(ellipse at top left, rgba(255,107,53,0.15), transparent 70%); }
+.orange .icon    { background: rgba(255,107,53,0.15); }
+.orange:hover .name { color: var(--orange); }
+.orange .arrow   { background: rgba(255,107,53,0.2); color: var(--orange); }
+
+.green::before  { background: radial-gradient(ellipse at top left, rgba(0,214,143,0.15), transparent 70%); }
+.green .icon    { background: rgba(0,214,143,0.15); }
+.green:hover .name { color: var(--green); }
+.green .arrow   { background: rgba(0,214,143,0.2); color: var(--green); }
+
+.blue::before   { background: radial-gradient(ellipse at top left, rgba(77,159,255,0.15), transparent 70%); }
+.blue .icon     { background: rgba(77,159,255,0.15); }
+.blue:hover .name { color: var(--blue); }
+.blue .arrow    { background: rgba(77,159,255,0.2); color: var(--blue); }
+
+.purple::before { background: radial-gradient(ellipse at top left, rgba(184,77,255,0.15), transparent 70%); }
+.purple .icon   { background: rgba(184,77,255,0.15); }
+.purple:hover .name { color: var(--purple); }
+.purple .arrow  { background: rgba(184,77,255,0.2); color: var(--purple); }
+
+.pink::before   { background: radial-gradient(ellipse at top left, rgba(255,77,141,0.15), transparent 70%); }
+.pink .icon     { background: rgba(255,77,141,0.15); }
+.pink:hover .name { color: var(--pink); }
+.pink .arrow    { background: rgba(255,77,141,0.2); color: var(--pink); }
+
+.cyan::before   { background: radial-gradient(ellipse at top left, rgba(0,229,255,0.12), transparent 70%); }
+.cyan .icon     { background: rgba(0,229,255,0.15); }
+.cyan:hover .name { color: var(--cyan); }
+.cyan .arrow    { background: rgba(0,229,255,0.2); color: var(--cyan); }
+
+.yellow::before { background: radial-gradient(ellipse at top left, rgba(255,209,102,0.15), transparent 70%); }
+.yellow .icon   { background: rgba(255,209,102,0.15); }
+.yellow:hover .name { color: var(--yellow); }
+.yellow .arrow  { background: rgba(255,209,102,0.2); color: var(--yellow); }
